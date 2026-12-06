@@ -1,0 +1,13 @@
+env/
+bin/
+build/
+__pycache__/
+*.pyc
+*.so
+*.pkg
+*.egg-info/
+dist/
+legacy_binaries/
+legacy_unlicensed/
+db/
+.pytest_cache/

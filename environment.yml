@@ -1,0 +1,16 @@
+name: deepogt
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.12.16
+  - numpy=2.5.5
+  - pandas=3.1.1
+  - scikit-learn=1.9.1
+  - lightgbm=4.7.0
+  - joblib=1.6.0
+  - prodigal=2.6.3
+  - barrnap=1.10.6
+  - trnascan-se=2.0.13
+  - diamond=2.2.9
+  - pip
