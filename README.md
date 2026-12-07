@@ -1,4 +1,4 @@
-# DeepOGT v1.0.0
+# DeepOGT
 
 DeepOGT predicts the **optimal growth temperature (OGT, °C)** of a prokaryotic
 genome directly from a FASTA assembly. 
