@@ -18,16 +18,6 @@ assemblies and 2,548 test assemblies, with no shared genus.
 | CPU | 4.067 | 2.721 | 0.809 | 3.872–4.254 |
 | GPU | 3.357 | 2.300 | 0.870 | 3.193–3.513 |
 
-Temperature cutpoints follow the project convention: Psychrophile ≤15 °C;
-Mesophile (15, 45] °C; Thermophile (45, 80) °C; Hyperthermophile ≥80 °C.
-Genus-level test results by class:
-
-| Class | n | CPU RMSE | GPU RMSE |
-| --- | ---: | ---: | ---: |
-| Psychrophile | 27 | 11.413 | 9.472 |
-| Mesophile | 2,393 | 3.601 | 3.085 |
-| Thermophile | 108 | 7.471 | 4.841 |
-| Hyperthermophile | 20 | 8.864 | 7.013 |
 
 ## 2. Requirements
 
