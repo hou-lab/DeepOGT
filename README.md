@@ -1,21 +1,13 @@
 # DeepOGT v1.0.0
 
 DeepOGT predicts the **optimal growth temperature (OGT, °C)** of a prokaryotic
-genome directly from a FASTA assembly. It performs gene prediction, RNA
-detection, genome composition statistics and model scoring without manual
-annotation.
-
-This is the first official V1 release. v1.0.0 removes the compressed reference
-protein database and reference annotation labels used by earlier builds. The
-model uses only features computable from the input genome, so the release no
-longer contains reference data with unresolved redistribution terms.
+genome directly from a FASTA assembly. 
 
 - Input: one FASTA, a gzip FASTA, or a directory of assemblies.
 - Output: a continuous OGT estimate plus quality fields for each assembly.
 - CPU and single-GPU NVIDIA inference.
 - Offline prediction after installation.
-- Auditable Python source, training script and open model resources.
-
+  
 ---
 ## 1. Accuracy and scope
 
