@@ -17,42 +17,14 @@ longer contains reference data with unresolved redistribution terms.
 - Auditable Python source, training script and open model resources.
 
 ---
-
-## 1. What changed in V1
-
-| Change | Description |
-| --- | --- |
-| Reference database removed | No `db/ref.dmnd`, DIAMOND reference database or reference labels; Barrnap still uses the DIAMOND executable |
-| Core source shipped | `_annotate.py`, `_core.py`, `_model.py`, `_pipeline.py` are included |
-| Open model format | gzip JSON models replace sealed binary packages |
-| Input fixes | sidecar filtering, gzip magic detection and recursive/non-recursive parity |
-| Resume fix | software version, model and resource hashes are part of the cache signature |
-| Installer fix | installation works without a pre-generated `bin/deepogt`; launcher is verified after generation |
-| GPU self-check | `info --gpu` validates projection and GPU scoring |
-| Release gate | CPU E2E runs by default; package manifests and signing tools are included |
-
----
-
-## 2. Accuracy and scope
+## 1. Accuracy and scope
 
 The primary evaluation uses a frozen genus-level hold-out: 10,204 training
-assemblies and 2,548 test assemblies, with no shared genus. V1 does not use
-reference annotation features.
-
+assemblies and 2,548 test assemblies, with no shared genus. 
 | Predictor | RMSE (°C) | MAE (°C) | R² | RMSE 95% CI |
 | --- | ---: | ---: | ---: | ---: |
 | CPU | 4.067 | 2.721 | 0.809 | 3.872–4.254 |
 | GPU | 3.357 | 2.300 | 0.870 | 3.193–3.513 |
-
-RMSE (°C) on the other frozen splits:
-
-| Split | CPU | GPU |
-| --- | ---: | ---: |
-| random | 4.012 | 3.366 |
-| genus_holdout | 4.067 | 3.357 |
-| family_holdout | 4.315 | 3.414 |
-| phylum_holdout | 4.989 | 4.635 |
-| ani_holdout | 3.833 | 3.265 |
 
 Temperature cutpoints follow the project convention: Psychrophile ≤15 °C;
 Mesophile (15, 45] °C; Thermophile (45, 80) °C; Hyperthermophile ≥80 °C.
@@ -65,21 +37,7 @@ Genus-level test results by class:
 | Thermophile | 108 | 7.471 | 4.841 |
 | Hyperthermophile | 20 | 8.864 | 7.013 |
 
-**Scope and limitations:**
-
-- The output is a point estimate; no confidence interval, predictive
-  distribution or abstention mechanism is provided.
-- Cold and hyperthermophilic subsets are small and have much larger errors.
-- Phylum-level hold-out performance drops markedly; cross-lineage use requires
-  caution.
-- Fragmented assemblies, MAGs, very small genomes and unusual strains carry
-  higher uncertainty.
-- This software is for research use, not clinical, food-safety or industrial
-  control decisions.
-
----
-
-## 3. Requirements
+## 2. Requirements
 
 | Item | Requirement |
 | --- | --- |
@@ -95,23 +53,8 @@ Windows, macOS, ARM64 and a Conda-free single binary are not supported.
 
 ---
 
-## 4. Download and install
-
-### 4.1 Verify the release
-
-```bash
-ASSET=deepogt-v1.0.0.tar.gz
-sha256sum -c "$ASSET.sha256"
-gpg --show-keys --fingerprint RELEASE_KEY.asc
-gpg --import RELEASE_KEY.asc
-gpg --verify "$ASSET.sha256.asc" "$ASSET.sha256"
-```
-
-Compare the full fingerprint with the one provided by the release maintainer
-through a trusted channel. Continue after confirming the fingerprint, signature
-and SHA-256.
-
-### 4.2 CPU installation
+## 3. Install
+### 3.1 CPU installation
 
 ```bash
 tar -xzf "$ASSET"
@@ -120,7 +63,7 @@ cd deepogt-v1.0.0
 ./bin/deepogt info
 ```
 
-### 4.3 GPU installation
+### 3.2 GPU installation
 
 ```bash
 ./install.sh --gpu --no-register
@@ -129,7 +72,7 @@ CUDA_VISIBLE_DEVICES=0 ./bin/deepogt info --gpu
 
 On a shared server, replace `0` with an idle GPU.
 
-### 4.4 Register the command
+### 3.3 Register the command
 
 ```bash
 ./install.sh --register-only
@@ -145,7 +88,7 @@ Unregister:
 Non-interactive installation does not register by default. Registration modifies
 `~/.local/bin` and shell startup files and keeps timestamped backups.
 
-### 4.5 Verify without installing
+### 3.4 Verify without installing
 
 ```bash
 ./install.sh --verify-only
@@ -156,7 +99,7 @@ editing shell files.
 
 ---
 
-## 5. Quick start
+## 4. Quick start
 
 ```bash
 # Interactive wizard
@@ -182,7 +125,7 @@ The directory scanner excludes `*_cds_from_genomic.fna`, `*_rna.fna`,
 
 ---
 
-## 6. Input requirements
+## 5. Input requirements
 
 Supported suffixes: `.fna`, `.fa`, `.fasta`, `.fas` and their `.gz` versions.
 
@@ -225,7 +168,7 @@ CSV digest.
 
 ---
 
-## 8. Options
+## 7. Options
 
 | Option | Default | Description |
 | --- | --- | --- |
@@ -249,7 +192,7 @@ input SHA-256 and predictor all match.
 
 ---
 
-## 9. GPU use
+## 8. GPU use
 
 ```bash
 CUDA_VISIBLE_DEVICES=0 ./bin/deepogt predict --gpu --strict \
@@ -263,7 +206,7 @@ CUDA_VISIBLE_DEVICES=0 ./bin/deepogt predict --gpu --strict \
 
 ---
 
-## 10. Troubleshooting
+## 9. Troubleshooting
 
 **`conda`/`mamba` not found**  
 Install [Miniforge](https://github.com/conda-forge/miniforge) and rerun `./install.sh`.
@@ -300,7 +243,7 @@ is installed by the lockfile; no reference database is shipped.
 
 ---
 
-## 11. Known limitations
+## 10. Known limitations
 
 | Limitation | Description |
 | --- | --- |
@@ -316,7 +259,7 @@ is installed by the lockfile; no reference database is shipped.
 
 ---
 
-## 12. Verification and reproduction
+## 11. Verification and reproduction
 
 ```bash
 # Package integrity only
@@ -345,7 +288,7 @@ cold/hyperthermophile subsets and bootstrap 95% confidence intervals.
 
 ---
 
-## 13. License, citation and data
+## 12. License, citation and data
 
 DeepOGT software is MIT licensed. Third-party dependencies and ESM-2 weights
 have their own terms; see `THIRD_PARTY_NOTICES.md`.
@@ -367,11 +310,3 @@ For GPU results, also cite ESM-2:
 
 ---
 
-## 14. Release information
-
-- Version: `v1.0.0`
-- Release date: 2026-12-02
-- Platform: Linux x86_64
-- Assets: source/resource archive, `.sha256`, `.sha256.asc`, `RELEASE_KEY.asc`, `RELEASE_KEY_ID`
-- Internal manifests: `resources/SHA256SUMS`, `resources/CODE_SHA256SUMS`
-- Self-check: `./bin/deepogt info`, `./install.sh --verify-only`
